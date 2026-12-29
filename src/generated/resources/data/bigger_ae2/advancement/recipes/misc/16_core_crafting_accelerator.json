@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bigger_ae2:16_core_crafting_accelerator"
+        "recipes": "bigger_ae2:16_core_crafting_accelerator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

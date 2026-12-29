@@ -1,0 +1,12 @@
+{
+  "type": "ae2:storage_cell_disassembly",
+  "cell": "bigger_ae2:digital_singularity_fluid_storage_cell",
+  "cell_disassembly_items": [
+    {
+      "id": "bigger_ae2:digital_singularity_cell_component"
+    },
+    {
+      "id": "bigger_ae2:advanced_fluid_cell_housing"
+    }
+  ]
+}

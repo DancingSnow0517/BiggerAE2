@@ -3,6 +3,7 @@
     "description": {
       "text": "Bigger AE2 Old AE2 style Textures"
     },
-    "pack_format": 34
+    "min_format": 104,
+    "max_format": 104
   }
 }

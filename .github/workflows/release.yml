@@ -1,4 +1,4 @@
-name: Release ExampleMod
+name: Release
 on:
   release:
     types:
@@ -12,11 +12,11 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
 
-      - name: Setup Java 21
+      - name: Setup Java 25
         uses: actions/setup-java@v4.2.1
         with:
           distribution: zulu
-          java-version: 21
+          java-version: 25
 
       - name: make gradle wrapper executable
         if: ${{ runner.os != 'Windows' }}
@@ -28,14 +28,6 @@ jobs:
       - name: Build
         run: ./gradlew build
 
-      #- name: Publish to maven
-      #  run: ./gradlew publish
-      #  env:
-      #    MAVEN_URL: ${{ secrets.MAVEN_URL }}
-      #    MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
-      #    MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
-      #  continue-on-error: true
-
       - name: Read Properties
         id: 'properties'
         uses: christian-draeger/read-properties@1.1.1
@@ -46,20 +38,27 @@ jobs:
       - name: Get Version
         id: var
         run: |
-          echo version=${{ steps.properties.outputs.mod_version }} >> $GITHUB_OUTPUT
-      
+          VERSION="${{ steps.properties.outputs.mod_version }}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [[ "$VERSION" == *alpha* ]]; then
+            echo "version_type=alpha" >> "$GITHUB_OUTPUT"
+          elif [[ "$VERSION" == *beta* ]]; then
+            echo "version_type=beta" >> "$GITHUB_OUTPUT"
+          else
+            echo "version_type=release" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: "publish mc mod"
         uses: Kir-Antipov/mc-publish@v3.3.1
         with:
           name: "${{ steps.properties.outputs.mod_name }} v${{ steps.var.outputs.version }}"
           version: ${{ steps.var.outputs.version }}
-          version-type: release
+          version-type: ${{ steps.var.outputs.version_type }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-
           environment: 'client | server'
 
           files: |
-            build/libs/${{ steps.properties.outputs.mod_id }}-1.21.1-${{ steps.var.outputs.version }}.jar
-            build/libs/${{ steps.properties.outputs.mod_id }}-1.21.1-${{ steps.var.outputs.version }}-sources.jar
+            build/libs/${{ steps.properties.outputs.mod_id }}-${{ steps.var.outputs.version }}.jar
+            build/libs/${{ steps.properties.outputs.mod_id }}-${{ steps.var.outputs.version }}-sources.jar

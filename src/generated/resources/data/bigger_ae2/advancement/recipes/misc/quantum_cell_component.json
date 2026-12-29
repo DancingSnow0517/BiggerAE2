@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bigger_ae2:quantum_cell_component"
+        "recipes": "bigger_ae2:quantum_cell_component"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

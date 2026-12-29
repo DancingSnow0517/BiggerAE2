@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bigger_ae2:advanced_fluid_cell_housing"
+        "recipes": "bigger_ae2:advanced_fluid_cell_housing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
